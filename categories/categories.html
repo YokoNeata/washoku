@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рецепти | Washoku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <span class="logo__sun">和</span>
+        <span>Washoku<small>традиційні рецепти Японії</small></span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="burger" aria-label="Меню">☰</label>
+      <nav class="nav">
+        <ul>
+        <li><a href="../index.html">Головна</a></li>
+        <li><a href="categories.html" class="active">Рецепти</a></li>
+        <li><a href="../secrets.html">Секрети та інгредієнти</a></li>
+        <li><a href="../about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container"><div class="hero__text">
+      <h1>Усі рецепти</h1>
+      <p>10 традиційних страв у 5 категоріях.</p>
+      <!-- Пошук по рецептах (працює через JavaScript) -->
+      <div class="search">
+        <input type="search" id="search" placeholder="Пошук рецепта, наприклад «рамен» або «рис»">
+      </div>
+    </div></div>
+    <div class="waves"></div>
+  </section>
+
+  <p class="container search-empty" id="search-empty">Нічого не знайдено. Спробуйте інше слово.</p>
+
+  <!-- Моє обране: JavaScript заповнює цей блок рецептами, які ви додали в обране -->
+  <section class="section favorites" id="favorites">
+    <div class="container">
+      <div class="section-title"><h2>Моє обране</h2></div>
+      <div class="grid grid--three"></div>
+    </div>
+  </section>
+
+  <section class="section" id="soups">
+    <div class="container">
+      <div class="section-title">
+        <h2><a href="soups.html" style="color:inherit;text-decoration:none">Супи та рамен</a></h2>
+        <p>Легкий місо-суп, який японці їдять щодня, і ситний рамен.</p>
+      </div>
+      <div class="grid grid--wide">
+        <a class="card" href="../recipes/ramen.html">
+          <div class="photo photo--soup"><img src="../img/ramen.jpg" alt="Рамен з куркою та яйцем" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Японський суп Рамен з куркою</h3>
+            <p>Насичений курячий бульйон, локшина, ніжна курка та мариноване яйце асітама.</p>
+            <div class="tags"><span class="tag">1 год 30 хв</span><span class="tag">Середня</span></div>
+          </div>
+        </a>
+        <a class="card" href="../recipes/miso.html">
+          <div class="photo photo--soup"><img src="../img/miso.jpg" alt="Місо-суп у мисці" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Традиційний місо-суп з тофу та вакаме</h3>
+            <p>Легкий щоденний суп японців на бульйоні даші з пастою місо.</p>
+            <div class="tags"><span class="tag">15 хв</span><span class="tag">Легка</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt" id="sushi">
+    <div class="container">
+      <div class="section-title">
+        <h2><a href="sushi.html" style="color:inherit;text-decoration:none">Суші, роли та нігірі</a></h2>
+        <p>Рис із рисовим оцтом, свіжа риба та норі. Вчимося варити рис і формувати роли.</p>
+      </div>
+      <div class="grid grid--wide">
+        <a class="card" href="../recipes/philadelphia.html">
+          <div class="photo photo--sushi"><img src="../img/philadelphia.jpg" alt="Рол «Філадельфія» з лососем і сиром" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Роли «Філадельфія» з лососем</h3>
+            <p>Роли рисом назовні з вершковим сиром, огірком і лососем зверху.</p>
+            <div class="tags"><span class="tag">1 год</span><span class="tag">Складна</span></div>
+          </div>
+        </a>
+        <a class="card" href="../recipes/nigiri.html">
+          <div class="photo photo--sushi"><img src="../img/nigiri.jpg" alt="Нігірі з тунцем" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Нігірі з тунцем</h3>
+            <p>Класичні суші: брусочок рису та скибка тунця з краплею васабі.</p>
+            <div class="tags"><span class="tag">40 хв</span><span class="tag">Середня</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="hot">
+    <div class="container">
+      <div class="section-title">
+        <h2><a href="hot.html" style="color:inherit;text-decoration:none">Гарячі страви</a></h2>
+        <p>Донбурі, тонкацу, теріякі: ситні страви, які в Японії їдять на обід і вечерю.</p>
+      </div>
+      <div class="grid grid--wide">
+        <a class="card" href="../recipes/tonkatsu.html">
+          <div class="photo photo--hot"><img src="../img/tonkatsu.jpg" alt="Тонкацу з капустою" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Свиняча відбивна Тонкацу</h3>
+            <p>Відбивна в хрусткій паніровці панко з капустою та соусом тонкацу.</p>
+            <div class="tags"><span class="tag">40 хв</span><span class="tag">Середня</span></div>
+          </div>
+        </a>
+        <a class="card" href="../recipes/teriyaki.html">
+          <div class="photo photo--hot"><img src="../img/teriyaki.jpg" alt="Курка теріякі з рисом" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Курка Теріякі з рисом</h3>
+            <p>Соковиті курячі стегна в блискучому солодко-солоному соусі.</p>
+            <div class="tags"><span class="tag">35 хв</span><span class="tag">Легка</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt" id="snacks">
+    <div class="container">
+      <div class="section-title">
+        <h2><a href="snacks.html" style="color:inherit;text-decoration:none">Закуски та салати</a></h2>
+        <p>Гьодза, едамаме, окономіякі: страви для компанії та вуличної їжі.</p>
+      </div>
+      <div class="grid grid--wide">
+        <a class="card" href="../recipes/gyoza.html">
+          <div class="photo photo--snack"><img src="../img/gyoza.jpg" alt="Смажені пельмені гьодза" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Японські смажені пельмені Гьодза</h3>
+            <p>Хрусткі знизу й соковиті всередині пельмені з м'ясом і капустою.</p>
+            <div class="tags"><span class="tag">1 год</span><span class="tag">Середня</span></div>
+          </div>
+        </a>
+        <a class="card" href="../recipes/okonomiyaki.html">
+          <div class="photo photo--snack"><img src="../img/okonomiyaki.jpg" alt="Окономіякі з соусом і майонезом" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Капустяний оладок Окономіякі</h3>
+            <p>Ситний оладок з капустою та беконом під соусом і майонезом.</p>
+            <div class="tags"><span class="tag">40 хв</span><span class="tag">Легка</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="desserts">
+    <div class="container">
+      <div class="section-title">
+        <h2><a href="desserts.html" style="color:inherit;text-decoration:none">Десерти та напої</a></h2>
+        <p>Мочі з полуницею всередині та зелений чай матча з молоком.</p>
+      </div>
+      <div class="grid grid--wide">
+        <a class="card" href="../recipes/mochi.html">
+          <div class="photo photo--sweet"><img src="../img/mochi.jpg" alt="Мочі з полуницею всередині" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Мочі з полуничною начинкою</h3>
+            <p>Ічіго дайфуку: м'яке рисове тісто, солодка квасоляна паста й ціла полуниця.</p>
+            <div class="tags"><span class="tag">40 хв</span><span class="tag">Середня</span></div>
+          </div>
+        </a>
+        <a class="card" href="../recipes/matcha.html">
+          <div class="photo photo--sweet"><img src="../img/matcha.jpg" alt="Матча-лате в чашці" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Зелений чай Матча-лате</h3>
+            <p>Ніжний напій із порошку зеленого чаю матча та спіненого молока.</p>
+            <div class="tags"><span class="tag">5 хв</span><span class="tag">Легка</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Підвал ===== -->
+  <footer class="footer">
+    <div class="waves"></div>
+    <div class="container">
+      <p>© 2026 Washoku — традиційні рецепти Японії.<br>Навчальний проєкт з технологій.<br>Автор: Прядко Данило, студент 3 курсу, група 35.</p>
+      <p>Джерела рецептів: <a href="https://www.justonecookbook.com/" target="_blank">Just One Cookbook</a>,
+        <a href="https://www.kikkoman.com/en/cookbook/washoku/" target="_blank">Kikkoman</a>,
+        <a href="https://www.maff.go.jp/e/policies/market/k_ryouri/" target="_blank">MAFF</a></p>
+    </div>
+  </footer>
+
+  <!-- Скрипти сайту (JavaScript) -->
+  <script src="../js/script.js"></script>
+
+</body>
+</html>

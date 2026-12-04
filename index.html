@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Головна | Washoku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo__sun">和</span>
+        <span>Washoku<small>традиційні рецепти Японії</small></span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="burger" aria-label="Меню">☰</label>
+      <nav class="nav">
+        <ul>
+        <li><a href="index.html" class="active">Головна</a></li>
+        <li><a href="categories/categories.html">Рецепти</a></li>
+        <li><a href="secrets.html">Секрети та інгредієнти</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Привітання ===== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1>Японська кухня вдома</h1>
+        <p>Традиційні японські рецепти українською. Кроки розписані просто, інгредієнти можна знайти в Україні, а про кожну страву є трохи історії.</p>
+        <!-- Пошук: слово передається на сторінку рецептів, там його обробляє JavaScript -->
+        <form class="search" action="categories/categories.html">
+          <input type="search" name="q" placeholder="Пошук рецепта, наприклад «рамен»">
+          <button class="btn" type="submit">Знайти</button>
+        </form>
+        <div class="btns">
+          <a class="btn" href="recipes/ramen.html">Рецепт рамену</a>
+          <a class="btn btn--ghost" href="categories/categories.html">Усі рецепти</a>
+        </div>
+      </div>
+      <img class="hero__sun" src="img/nigiri.jpg" alt="Суші нігірі з тунцем">
+    </div>
+    <div class="waves"></div>
+  </section>
+
+  <!-- ===== Історія вашоку ===== -->
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2>Що таке вашоку?</h2>
+        <p><b>Вашоку</b> (和食) означає «японська їжа». За цим словом стоїть особливе ставлення до їжі. Японці поважають природу, готують із сезонних продуктів і стежать, щоб смак, колір і подача страви пасували одне одному.</p>
+        <p>Основа традиційного обіду — <b>ітіджю-сансай</b>: «один суп і три страви» до миски рису. Головний смак японської кухні — <b>умамі</b>, який дає бульйон даші з водоростей комбу та пластівців тунця.</p>
+        <p>Багато страв, які ми знаємо сьогодні, з'явилися пізніше: рамен прийшов із Китаю наприкінці XIX століття, а тонкацу виник під впливом європейської кухні.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>2013</b><br>ЮНЕСКО внесла вашоку до списку нематеріальної культурної спадщини людства.</div>
+        <div class="fact"><b>47 префектур</b><br>У кожному регіоні Японії є свої традиційні страви.</div>
+        <div class="fact"><b>4 сезони</b><br>Меню змінюється разом із порою року: весною молоді пагони, восени гриби.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Слайдер популярних страв ===== -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-title">
+        <h2>Популярні страви</h2>
+      </div>
+      <div class="slider">
+        <div class="slides">
+        <a class="slide" href="recipes/ramen.html" id="slide-1">
+          <div class="photo photo--soup"><img src="img/ramen.jpg" alt="Рамен з куркою та яйцем" loading="lazy"></div>
+          <div class="slide__body"><h3>Японський суп Рамен з куркою</h3><p>Насичений курячий бульйон, локшина, ніжна курка та мариноване яйце асітама.</p></div>
+        </a>
+        <a class="slide" href="recipes/philadelphia.html" id="slide-2">
+          <div class="photo photo--sushi"><img src="img/philadelphia.jpg" alt="Рол «Філадельфія» з лососем і сиром" loading="lazy"></div>
+          <div class="slide__body"><h3>Роли «Філадельфія» з лососем</h3><p>Роли рисом назовні з вершковим сиром, огірком і лососем зверху.</p></div>
+        </a>
+        <a class="slide" href="recipes/gyoza.html" id="slide-3">
+          <div class="photo photo--snack"><img src="img/gyoza.jpg" alt="Смажені пельмені гьодза" loading="lazy"></div>
+          <div class="slide__body"><h3>Японські смажені пельмені Гьодза</h3><p>Хрусткі знизу й соковиті всередині пельмені з м'ясом і капустою.</p></div>
+        </a>
+        <a class="slide" href="recipes/teriyaki.html" id="slide-4">
+          <div class="photo photo--hot"><img src="img/teriyaki.jpg" alt="Курка теріякі з рисом" loading="lazy"></div>
+          <div class="slide__body"><h3>Курка Теріякі з рисом</h3><p>Соковиті курячі стегна в блискучому солодко-солоному соусі.</p></div>
+        </a>
+        <a class="slide" href="recipes/mochi.html" id="slide-5">
+          <div class="photo photo--sweet"><img src="img/mochi.jpg" alt="Мочі з полуницею всередині" loading="lazy"></div>
+          <div class="slide__body"><h3>Мочі з полуничною начинкою</h3><p>Ічіго дайфуку: м'яке рисове тісто, солодка квасоляна паста й ціла полуниця.</p></div>
+        </a>
+        <a class="slide" href="recipes/tonkatsu.html" id="slide-6">
+          <div class="photo photo--hot"><img src="img/tonkatsu.jpg" alt="Тонкацу з капустою" loading="lazy"></div>
+          <div class="slide__body"><h3>Свиняча відбивна Тонкацу</h3><p>Відбивна в хрусткій паніровці панко з капустою та соусом тонкацу.</p></div>
+        </a>
+        </div>
+        <p class="slider__hint">← Гортайте вбік, щоб побачити більше →</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Категорії ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Меню категорій</h2>
+        <p>Виберіть розділ, а в ньому рецепт.</p>
+      </div>
+      <div class="grid grid--five">
+        <a class="card" href="categories/soups.html">
+          <div class="photo photo--soup"><img src="img/miso.jpg" alt="Місо-суп" loading="lazy"></div>
+          <div class="card__body"><h3>Супи та рамен</h3><p>Легкий місо-суп, який японці їдять щодня, і ситний рамен.</p>
+            <div class="tags"><span class="tag tag--red">2 рецепти</span></div></div>
+        </a>
+        <a class="card" href="categories/sushi.html">
+          <div class="photo photo--sushi"><img src="img/nigiri.jpg" alt="Суші нігірі" loading="lazy"></div>
+          <div class="card__body"><h3>Суші, роли та нігірі</h3><p>Рис із рисовим оцтом, свіжа риба та норі. Вчимося варити рис і формувати роли.</p>
+            <div class="tags"><span class="tag tag--red">2 рецепти</span></div></div>
+        </a>
+        <a class="card" href="categories/hot.html">
+          <div class="photo photo--hot"><img src="img/tonkatsu.jpg" alt="Тонкацу" loading="lazy"></div>
+          <div class="card__body"><h3>Гарячі страви</h3><p>Донбурі, тонкацу, теріякі: ситні страви, які в Японії їдять на обід і вечерю.</p>
+            <div class="tags"><span class="tag tag--red">2 рецепти</span></div></div>
+        </a>
+        <a class="card" href="categories/snacks.html">
+          <div class="photo photo--snack"><img src="img/okonomiyaki.jpg" alt="Окономіякі" loading="lazy"></div>
+          <div class="card__body"><h3>Закуски та салати</h3><p>Гьодза, едамаме, окономіякі: страви для компанії та вуличної їжі.</p>
+            <div class="tags"><span class="tag tag--red">2 рецепти</span></div></div>
+        </a>
+        <a class="card" href="categories/desserts.html">
+          <div class="photo photo--sweet"><img src="img/matcha.jpg" alt="Матча-лате" loading="lazy"></div>
+          <div class="card__body"><h3>Десерти та напої</h3><p>Мочі з полуницею всередині та зелений чай матча з молоком.</p>
+            <div class="tags"><span class="tag tag--red">2 рецепти</span></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Головний рецепт ===== -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="feature">
+        <div class="photo photo--soup"><img src="img/ramen.jpg" alt="Рамен з куркою та яйцем" loading="lazy"></div>
+        <div>
+          <span class="stamp">Рецепт тижня</span>
+          <h2>Рамен з куркою</h2>
+          <p>Цей рецепт розписаний на сайті найдетальніше: бульйон, мариновані яйця асітама, курка і локшина, яку важливо не переварити. На 4 порції.</p>
+          <div class="tags"><span class="tag">1 год 30 хв</span><span class="tag">Середня складність</span><span class="tag">4 порції</span></div>
+          <div class="btns"><a class="btn" href="recipes/ramen.html">Готувати</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Підвал ===== -->
+  <footer class="footer">
+    <div class="waves"></div>
+    <div class="container">
+      <p>© 2026 Washoku — традиційні рецепти Японії.<br>Навчальний проєкт з технологій.<br>Автор: Прядко Данило, студент 3 курсу, група 35.</p>
+      <p>Джерела рецептів: <a href="https://www.justonecookbook.com/" target="_blank">Just One Cookbook</a>,
+        <a href="https://www.kikkoman.com/en/cookbook/washoku/" target="_blank">Kikkoman</a>,
+        <a href="https://www.maff.go.jp/e/policies/market/k_ryouri/" target="_blank">MAFF</a></p>
+    </div>
+  </footer>
+
+  <!-- Скрипти сайту (JavaScript) -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

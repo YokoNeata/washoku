@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про проєкт | Washoku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo__sun">和</span>
+        <span>Washoku<small>традиційні рецепти Японії</small></span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="burger" aria-label="Меню">☰</label>
+      <nav class="nav">
+        <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="categories/categories.html">Рецепти</a></li>
+        <li><a href="secrets.html">Секрети та інгредієнти</a></li>
+        <li><a href="about.html" class="active">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container"><div class="hero__text">
+      <h1>Про проєкт</h1>
+      <p>Навчальний проєкт з технологій: сайт про традиційну японську кухню.</p>
+    </div></div>
+    <div class="waves"></div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2>Про автора</h2>
+        <!-- ДОПИШІТЬ: ім'я, клас, школа -->
+        <p>Привіт! Мене звати Данило Прядко, я студент 3 курсу, група 35. Я зробив цей сайт, бо мені цікаві японська культура та кухня.</p>
+        <p>Я хотів зібрати в одному місці традиційні японські рецепти українською: з покроковими інструкціями і підказками, чим замінити рідкісні інгредієнти.</p>
+        <p>Сайт написаний на <b>HTML</b>, <b>CSS</b> і <b>JavaScript</b> у Sublime Text 3. JavaScript додає пошук рецептів, перерахунок порцій, обране, відмітки під час готування, кнопку «Наверх» і автоматичний слайдер. На телефоні сайт теж нормально відкривається.</p>
+        <p>Під час роботи мені допомагав штучний інтелект (Claude): з версткою, дизайном і текстами. Тему, ідею сайту та остаточні рішення щодо його вигляду обирав я сам.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>10</b> рецептів</div>
+        <div class="fact"><b>5</b> категорій страв</div>
+        <div class="fact"><b>1</b> детальний рецепт рамену</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Фотографії</h2>
+      <p>Фото страв взяті з Вікісховища (Wikimedia Commons) за вільними ліцензіями.</p>
+      <ul class="credits">
+        <li>Рамен: Amar Nath Adak, <a href="https://commons.wikimedia.org/wiki/File:HomeCookedRamenNoodles.jpg" target="_blank">CC BY-SA 4.0</a></li>
+        <li>Місо-суп: Douglas Perkins, <a href="https://commons.wikimedia.org/wiki/File:A_bowl_of_miso_soup.jpg" target="_blank">CC0</a></li>
+        <li>Рол «Філадельфія»: Quinn Dombrowski, <a href="https://commons.wikimedia.org/wiki/File:Philly_roll.jpg" target="_blank">CC BY-SA 2.0</a></li>
+        <li>Нігірі з тунцем: Zheng Zhou, <a href="https://commons.wikimedia.org/wiki/File:Maguro_Chutoro_(moderately_fatty_tuna)_Nigiri.jpg" target="_blank">CC BY-SA 4.0</a></li>
+        <li>Тонкацу: ノボホショコロトソ, <a href="https://commons.wikimedia.org/wiki/File:Tonkatsu_and_Cabbage.jpg" target="_blank">CC BY 4.0</a></li>
+        <li>Курка теріякі: TechnoKittyCat, <a href="https://commons.wikimedia.org/wiki/File:Donburi_Rice_bowl_of_Chicken_Teriyaki_with_Tomato.jpg" target="_blank">CC0</a></li>
+        <li>Гьодза: Adryan R. Villanueva, <a href="https://commons.wikimedia.org/wiki/File:Japanese_pan_fried_gyoza.jpg" target="_blank">CC BY-SA 4.0</a></li>
+        <li>Окономіякі: ume-y, <a href="https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg" target="_blank">CC BY 2.0</a></li>
+        <li>Мочі: Ocdp, <a href="https://commons.wikimedia.org/wiki/File:Ichigo_daifuku_001.jpg" target="_blank">CC0</a></li>
+        <li>Матча-лате: NuCastiel from Bangkok, <a href="https://commons.wikimedia.org/wiki/File:Matcha_Green_Tea_Latte_(35487991553).jpg" target="_blank">CC BY 2.0</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Залиште відгук</h2>
+      <!-- Форма без сервера: дані нікуди не надсилаються, JavaScript лише показує подяку (js/script.js, розділ 7) -->
+      <form class="form" id="feedback-form">
+        <label>Ваше ім'я
+          <input type="text" name="name" placeholder="Наприклад, Олена" required>
+        </label>
+        <label>Електронна пошта
+          <input type="email" name="email" placeholder="you@example.com">
+        </label>
+        <label>Який рецепт ви приготували?
+          <select name="recipe">
+            <option>Рамен з куркою</option><option>Місо-суп</option><option>Роли «Філадельфія»</option>
+            <option>Нігірі з тунцем</option><option>Гьодза</option><option>Тонкацу</option>
+            <option>Курка теріякі</option><option>Окономіякі</option><option>Мочі</option><option>Матча-лате</option>
+          </select>
+        </label>
+        <label>Відгук
+          <textarea name="message" placeholder="Що вийшло, що було складно?"></textarea>
+        </label>
+        <p class="form__note">Це навчальна форма: відгук нікуди не надсилається, він лише показує, як працює форма на сайті.</p>
+        <button class="btn" type="submit">Надіслати</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ===== Підвал ===== -->
+  <footer class="footer">
+    <div class="waves"></div>
+    <div class="container">
+      <p>© 2026 Washoku — традиційні рецепти Японії.<br>Навчальний проєкт з технологій.<br>Автор: Прядко Данило, студент 3 курсу, група 35.</p>
+      <p>Джерела рецептів: <a href="https://www.justonecookbook.com/" target="_blank">Just One Cookbook</a>,
+        <a href="https://www.kikkoman.com/en/cookbook/washoku/" target="_blank">Kikkoman</a>,
+        <a href="https://www.maff.go.jp/e/policies/market/k_ryouri/" target="_blank">MAFF</a></p>
+    </div>
+  </footer>
+
+  <!-- Скрипти сайту (JavaScript) -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

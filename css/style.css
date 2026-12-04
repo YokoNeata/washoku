@@ -1,0 +1,735 @@
+/* =========================================================
+   Washoku — традиційні рецепти Японії
+   Єдиний файл стилів для всіх сторінок сайту
+   ========================================================= */
+
+/* ---------- 1. Кольори та змінні ---------- */
+:root {
+  --paper: #f7f1e3;        /* колір рисового паперу васі */
+  --paper-dark: #efe6d2;
+  --ink: #1f1b16;          /* колір туші */
+  --ink-soft: #5a5148;
+  --red: #b7282e;          /* японський червоний (сю) */
+  --red-dark: #8e1d22;
+  --indigo: #2b3a55;       /* індиго (ай) */
+  --matcha: #6b7f3a;       /* колір матча */
+  --white: #fffdf8;
+  --line: #d9ccb2;
+  --radius: 6px;
+  --shadow: none;
+  --font-head: "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Noto Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. Базові стилі ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--red); }
+a:hover { color: var(--red-dark); }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: clamp(30px, 5vw, 48px); }
+h2 { font-size: clamp(24px, 3.4vw, 34px); }
+h3 { font-size: 21px; }
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section { padding: 56px 0; }
+.section--alt { background: var(--paper-dark); }
+
+.section-title { margin-bottom: 28px; border-bottom: 2px solid var(--line); padding-bottom: 10px; }
+.section-title h2, .section-title h1 { margin-bottom: 4px; }
+.section-title p { color: var(--ink-soft); max-width: 640px; margin: 0; }
+/* ---------- 3. Шапка та меню ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 3px solid var(--red);
+}
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 22px;
+}
+.logo__sun {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.logo small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.nav a:hover,
+.nav a.active { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Кнопка-«бургер» (працює без JavaScript, через прихований checkbox) */
+.nav-toggle { display: none; }
+.burger {
+  display: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  font-size: 22px;
+  line-height: 40px;
+  text-align: center;
+}
+
+/* ---------- 4. Головний банер ---------- */
+.hero {
+  background: var(--paper-dark);
+  color: var(--ink);
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hero__text { max-width: 600px; }
+/* Фото страви на головній, трохи нахилене, як приклеєна фотографія */
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.hero__sun {
+  width: 380px;
+  height: 270px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 8px solid var(--white);
+  box-shadow: 0 2px 6px rgba(31, 27, 22, 0.2);
+  transform: rotate(2deg);
+}
+.hero p { font-size: 19px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: var(--red);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--red);
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
+.btn--ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ---------- 5. Історія вашоку ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.facts { display: grid; gap: 14px; }
+.fact {
+  border-left: 4px solid var(--red);
+  padding: 4px 16px;
+}
+.fact b { font-family: var(--font-head); font-size: 20px; color: var(--red); }
+
+/* ---------- 6. «Фото» страв (заглушки, поки немає фотографій) ---------- */
+.photo {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.credits { font-size: 14px; color: var(--ink-soft); }
+.credits li { margin-bottom: 4px; }
+.photo--soup    { background: linear-gradient(135deg, #e7a64b, #b7282e); }
+.photo--sushi   { background: linear-gradient(135deg, #f0a189, #2b3a55); }
+.photo--hot     { background: linear-gradient(135deg, #d98b3a, #6a3b1e); }
+.photo--snack   { background: linear-gradient(135deg, #c9b37a, #6b7f3a); }
+.photo--sweet   { background: linear-gradient(135deg, #f3c6c8, #6b7f3a); }
+
+/* ---------- 7. Слайдер (лише CSS: прокрутка зі «snap») ---------- */
+.slider { position: relative; }
+.slides {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 14px;
+  scrollbar-color: var(--red) var(--paper-dark);
+}
+.slide {
+  flex: 0 0 calc((100% - 40px) / 3);
+  scroll-snap-align: start;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+}
+.slide .photo { border-radius: 0; }
+.slide__body { padding: 16px 18px 20px; }
+.slide__body h3 { margin-bottom: 4px; }
+.slide__body p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.slider__hint { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 6px; }
+
+/* ---------- 8. Картки категорій і рецептів ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { border-color: var(--red); color: var(--ink); }
+.card .photo { border-radius: 0; }
+.card__body { padding: 18px; flex: 1; }
+.card__body p { margin: 0 0 12px; color: var(--ink-soft); font-size: 15px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--paper-dark);
+  color: var(--ink);
+}
+.tag--red { background: var(--red); color: var(--white); }
+
+/* ---------- 9. Головний рецепт на головній ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 0;
+}
+
+/* ---------- 10. Сторінка рецепта ---------- */
+.breadcrumbs { font-size: 14px; color: var(--ink-soft); padding: 18px 0 0; }
+.breadcrumbs a { color: var(--ink-soft); }
+
+.recipe-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 24px 0 40px;
+}
+.recipe-head .photo { font-size: 110px; }
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.meta div {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.meta span { display: block; font-size: 13px; color: var(--ink-soft); }
+.meta b { font-size: 16px; }
+
+.recipe-body {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.ingredients {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  position: sticky;
+  top: 90px;
+}
+.ingredients ul { list-style: none; padding: 0; margin: 0; }
+.ingredients li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.ingredients li:last-child { border-bottom: 0; }
+.ingredients li b { white-space: nowrap; }
+
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 22px 60px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--red);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+.steps h3 { margin-bottom: 4px; }
+.steps p { margin: 0; }
+
+.tip {
+  background: #fdf3e2;
+  border: 2px solid #e7a64b;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-top: 16px;
+}
+.tip h3 { margin-bottom: 6px; }
+.tip ul { margin: 0; padding-left: 20px; }
+
+.source { font-size: 14px; color: var(--ink-soft); margin-top: 24px; }
+
+/* Таблиця рецептури (рамен) */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--indigo); color: var(--white); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+/* ---------- 11. «Секрети та інгредієнти» ---------- */
+.ingredient-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+.ingredient-card .icon { font-size: 40px; }
+.ingredient-card p { margin: 0 0 8px; }
+.swap { font-size: 15px; color: #4a5a22; }  /* темніший зелений, щоб легше читалося */
+
+/* ---------- 12. Форма відгуку ---------- */
+.form { display: grid; gap: 16px; max-width: 620px; }
+.form label { font-weight: 600; display: grid; gap: 6px; }
+.form input,
+.form select,
+.form textarea {
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+.form input:focus,
+.form select:focus,
+.form textarea:focus { outline: none; border-color: var(--red); }
+.form textarea { min-height: 130px; resize: vertical; }
+.form__note { margin: 0; font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+
+/* ---------- 13. Підвал ---------- */
+.footer {
+  background: var(--ink);
+  color: #d8d0c2;
+  padding: 36px 0;
+  margin-top: 40px;
+  font-size: 15px;
+}
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+.footer a { color: #f3c6c8; }
+
+/* ---------- 13а. Покращення дизайну ---------- */
+/* Головна: усі 5 категорій в один ряд */
+.grid--five { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.grid--five .card__body { padding: 16px; }
+.grid--five h3 { font-size: 19px; }
+
+/* Сторінки категорій: широкі картки «фото зліва, текст справа» */
+.grid--wide { grid-template-columns: repeat(2, 1fr); }
+.grid--wide .card { flex-direction: row; }
+.grid--wide .photo { flex: 0 0 45%; aspect-ratio: auto; min-height: 230px; }
+.grid--wide .photo img { position: absolute; inset: 0; }
+.grid--wide .card__body { display: flex; flex-direction: column; justify-content: center; padding: 22px; }
+
+/* Таблиця рецептури: акуратніші колонки та смужки */
+.recipe-table td { padding: 9px 14px; }
+.recipe-table th:first-child,
+.recipe-table td:first-child { width: 56px; text-align: center; }
+.recipe-table td:first-child { color: var(--ink-soft); }
+.recipe-table th:nth-child(3),
+.recipe-table td:nth-child(3) { width: 110px; text-align: right; }
+.recipe-table td:nth-child(3) { font-weight: 600; }
+.recipe-table th:nth-child(4),
+.recipe-table td:nth-child(4) { width: 120px; }
+.recipe-table td:nth-child(4) { color: var(--ink-soft); }
+.recipe-table tr:nth-child(odd) td { background: #faf5ea; }
+
+/* ---------- 13б. Рамки замість тіней ---------- */
+.card, .slide, .meta div, .ingredients, table { border: 1px solid var(--line); }
+
+/* Секрети: таблиця продуктів і список інвентарю */
+.products-table td { vertical-align: top; }
+.products-table td:first-child { width: 190px; }
+.products-table td:last-child { width: 260px; color: #4a5a22; }
+.tools-list { margin: 0; padding-left: 22px; max-width: 760px; }
+.tools-list li { margin-bottom: 8px; }
+
+/* =========================================================
+   14. Адаптивність: планшет і телефон
+   ========================================================= */
+@media (max-width: 1000px) {
+  /* 5 категорій: 3 зверху і 2 знизу */
+  .grid--five { grid-template-columns: repeat(6, 1fr); }
+  .grid--five .card { grid-column: span 2; }
+  .grid--five .card:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 900px) {
+  .hero__inner { flex-direction: column-reverse; align-items: flex-start; }
+  .hero__sun { width: 100%; max-width: 420px; height: 220px; border-width: 6px; transform: rotate(1deg); }
+  .slide { flex-basis: calc((100% - 20px) / 2); }
+  .about-grid,
+  .feature,
+  .recipe-head,
+  .recipe-body { grid-template-columns: 1fr; }
+  .ingredients { position: static; }
+
+  /* меню ховається під кнопку-бургер */
+  .burger { display: block; }
+  .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--white);
+    border-bottom: 3px solid var(--red);
+    display: none;
+  }
+  .nav ul { flex-direction: column; padding: 10px 20px 16px; }
+  .nav-toggle:checked ~ .nav { display: block; }
+  .grid--wide { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .section { padding: 40px 0; }
+  .hero { padding: 36px 0; }
+  .slide { flex-basis: 85%; }
+  .meta { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .meta b { font-size: 14px; }
+  .steps li { padding-left: 52px; }
+  .logo small { display: none; }
+
+  /* Компактні картки на телефоні: маленьке фото зліва, текст справа */
+  .grid, .grid--five { grid-template-columns: 1fr; gap: 14px; }
+  .grid--five .card,
+  .grid--five .card:nth-child(n+4) { grid-column: auto; }
+  .grid .card { flex-direction: row; }
+  .grid .card .photo { flex: 0 0 120px; aspect-ratio: auto; min-height: 130px; }
+  .grid .card .photo img { position: absolute; inset: 0; }
+  .grid .card__body { padding: 12px 14px; }
+  .grid .card h3 { font-size: 17px; margin-bottom: 4px; }
+  .grid .card__body p { font-size: 14px; margin-bottom: 8px; }
+  .recipe-table th, .recipe-table td { padding: 8px 10px; }
+}
+
+/* =========================================================
+   15. Японський декор: хвилі сейгайха, сонце, кольорові смужки
+   ========================================================= */
+:root {
+  --wave: #2b3a55;
+  --wave-bg: #f7f1e3;
+}
+/* Візерунок «хвилі» (сейгайха) — малюється лише градієнтами CSS */
+.waves {
+  height: 36px;
+  background-color: var(--wave-bg);
+  background-image:
+    radial-gradient(circle at 100% 150%, var(--wave-bg) 24%, var(--wave) 24%, var(--wave) 28%, var(--wave-bg) 28%, var(--wave-bg) 36%, var(--wave) 36%, var(--wave) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, var(--wave-bg) 24%, var(--wave) 24%, var(--wave) 28%, var(--wave-bg) 28%, var(--wave-bg) 36%, var(--wave) 36%, var(--wave) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, var(--wave) 10%, var(--wave-bg) 10%, var(--wave-bg) 23%, var(--wave) 23%, var(--wave) 30%, var(--wave-bg) 30%, var(--wave-bg) 43%, var(--wave) 43%, var(--wave) 50%, var(--wave-bg) 50%, var(--wave-bg) 63%, var(--wave) 63%, var(--wave) 71%, transparent 71%, transparent),
+    radial-gradient(circle at 100% 50%, var(--wave) 5%, var(--wave-bg) 5%, var(--wave-bg) 15%, var(--wave) 15%, var(--wave) 20%, var(--wave-bg) 20%, var(--wave-bg) 29%, var(--wave) 29%, var(--wave) 34%, var(--wave-bg) 34%, var(--wave-bg) 44%, var(--wave) 44%, var(--wave) 49%, transparent 49%, transparent),
+    radial-gradient(circle at 0 50%, var(--wave) 5%, var(--wave-bg) 5%, var(--wave-bg) 15%, var(--wave) 15%, var(--wave) 20%, var(--wave-bg) 20%, var(--wave-bg) 29%, var(--wave) 29%, var(--wave) 34%, var(--wave-bg) 34%, var(--wave-bg) 44%, var(--wave) 44%, var(--wave) 49%, transparent 49%, transparent);
+  background-size: 48px 24px;
+  opacity: 0.9;
+}
+
+/* Банер: червоне сонце за фотографією */
+.hero { position: relative; overflow: hidden; border-bottom: 0; padding-bottom: 72px; }
+.hero::before {
+  content: "";
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  width: 340px;
+  height: 340px;
+  margin-top: -170px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.hero__inner { position: relative; }
+.hero h1 { font-size: clamp(32px, 5.5vw, 56px); }
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 5px;
+  background: var(--red);
+  margin-top: 14px;
+}
+.hero .waves { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* Заголовки розділів: коротка червона риска замість сірої лінії */
+.section-title { border-bottom: 0; padding-bottom: 0; }
+.section-title h2::after,
+.section-title h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--red);
+  margin-top: 10px;
+}
+
+/* Картки: легка тінь і кольорова смужка зверху */
+.card, .slide { box-shadow: 0 3px 10px rgba(31, 27, 22, 0.07); }
+.grid .card { border-top: 5px solid var(--red); }
+.grid .card:nth-child(5n+2) { border-top-color: var(--indigo); }
+.grid .card:nth-child(5n+3) { border-top-color: #d98b3a; }
+.grid .card:nth-child(5n+4) { border-top-color: var(--matcha); }
+.grid .card:nth-child(5n+5) { border-top-color: #c9737a; }
+
+/* «Рецепт тижня»: червоний штамп-печатка */
+.stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  color: var(--red);
+  font-family: var(--font-head);
+  font-weight: 700;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+  transform: rotate(-3deg);
+}
+
+/* Підвал: хвилі зверху */
+.footer { position: relative; padding-top: 64px; }
+.footer .waves { position: absolute; left: 0; right: 0; top: 0; --wave-bg: var(--ink); --wave: #4a4239; }
+
+@media (max-width: 900px) {
+  .hero::before { width: 240px; height: 240px; top: 30px; margin-top: 0; right: -40px; }
+}
+@media (max-width: 560px) {
+  .grid .card { border-top: 0; border-left: 5px solid var(--red); }
+  .grid .card:nth-child(5n+2) { border-left-color: var(--indigo); }
+  .grid .card:nth-child(5n+3) { border-left-color: #d98b3a; }
+  .grid .card:nth-child(5n+4) { border-left-color: var(--matcha); }
+  .grid .card:nth-child(5n+5) { border-left-color: #c9737a; }
+}
+
+/* =========================================================
+   16. «Схожі рецепти», підказка про друк
+   ========================================================= */
+.grid--three { grid-template-columns: repeat(3, 1fr); }
+.print-hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--matcha);
+  padding-left: 10px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .grid--three { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   17. Версія для друку (Ctrl+P): лише фото, інгредієнти й кроки
+   ========================================================= */
+@media print {
+  .header, .footer, .waves, .breadcrumbs, .related, .print-hint, .btns,
+  .recipe-table-title, .recipe-body .table-wrap { display: none !important; }  /* таблиця дублює список інгредієнтів */
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .recipe-head { grid-template-columns: 6cm 1fr; gap: 16px; padding: 0 0 12px; }
+  .recipe-head .photo { aspect-ratio: 4 / 3; }
+  .recipe-body { grid-template-columns: 7cm 1fr; gap: 20px; }
+  .ingredients { position: static; box-shadow: none; border: 1px solid #999; }
+  .meta div, .card, table { box-shadow: none; }
+  .steps li { break-inside: avoid; }
+  .tip { break-inside: avoid; }
+  a { color: #000; text-decoration: none; }
+  html, body { height: auto; }
+}
+@page { margin: 1.5cm; }
+
+
+/* ---------- 18. Елементи, які додає JavaScript ---------- */
+
+/* Пошук */
+.search { display: flex; gap: 10px; margin-top: 20px; max-width: 520px; }
+.search input {
+  flex: 1;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.search input:focus { outline: 2px solid var(--red); border-color: var(--red); }
+.search .btn { padding-top: 10px; padding-bottom: 10px; }
+.search-empty { display: none; padding: 30px 20px; font-size: 18px; color: var(--ink-soft); }
+
+/* Моє обране (спочатку сховане, JavaScript показує, якщо є рецепти) */
+.favorites { display: none; }
+
+/* Кнопка «В обране» */
+.fav-btn {
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--red);
+  background: transparent;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.fav-btn:hover, .fav-btn--active { background: var(--red); color: var(--white); }
+
+/* Перерахунок порцій */
+.servings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.servings span { color: var(--ink-soft); font-size: 15px; }
+.servings__btn {
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--white);
+  background: var(--red);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.servings__btn:hover { background: var(--red-dark); }
+
+/* Відмітки інгредієнтів і кроків */
+.checkable { cursor: pointer; transition: opacity 0.2s; }
+.checkable:hover { background: var(--paper-dark); }
+.checkable.done { opacity: 0.45; text-decoration: line-through; }
+
+/* Кнопка «Наверх» */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  color: var(--white);
+  background: var(--red);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+  z-index: 50;
+}
+.to-top--show { opacity: 1; visibility: visible; }
+.to-top:hover { background: var(--red-dark); }
+
+@media (max-width: 560px) {
+  .search { flex-direction: column; }
+}
+
+/* При друкуванні кнопки JavaScript не потрібні */
+@media print {
+  .to-top, .fav-btn, .servings__btn, .search { display: none !important; }
+  .checkable.done { opacity: 1; text-decoration: none; }
+}
